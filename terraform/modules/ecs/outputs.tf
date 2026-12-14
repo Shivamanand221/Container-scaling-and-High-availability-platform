@@ -13,45 +13,45 @@ output "ecs_cluster_name" {
 }
 
 
-# Primary Task Definition Outputs
+# Primary Task Definition
 
 output "primary_task_definition_arn" {
-  value = aws_ecs_task_definition.primary.arn
+  value = aws_ecs_task_definition.task1.arn
 }
 
 output "primary_task_definition_family" {
-  value = aws_ecs_task_definition.primary.family
+  value = aws_ecs_task_definition.task1.family
 }
 
 
-# Standby Task Definition Outputs
+# Standby Task Definition
 
 output "standby_task_definition_arn" {
-  value = aws_ecs_task_definition.standby.arn
+  value = aws_ecs_task_definition.task2.arn
 }
 
 output "standby_task_definition_family" {
-  value = aws_ecs_task_definition.standby.family
+  value = aws_ecs_task_definition.task2.family
 }
 
 
-# Primary Service Outputs
+# Primary Service
 
 output "primary_service_name" {
-  value = aws_ecs_service.primary.name
+  value = aws_ecs_service.service1.name
 }
 
 output "primary_service_id" {
-  value = aws_ecs_service.primary.id
+  value = aws_ecs_service.service1.id
 }
 
 
-# Standby Service Outputs
+# Standby Service
 
 output "standby_service_name" {
-  value = aws_ecs_service.standby.name
+  value = aws_ecs_service.service2.name
 }
 
 output "standby_service_id" {
-  value = aws_ecs_service.standby.id
+  value = aws_ecs_service.service2.id
 }
