@@ -151,6 +151,11 @@ resource "aws_ecs_service" "service1" {
 
   desired_count = 1
 
+  depends_on = [ 
+    aws_ecs_cluster_capacity_providers.this,
+    aws_cloudwatch_log_group.primary
+  ]
+
   capacity_provider_strategy {
     capacity_provider = var.capacity_provider_name
     weight            = 1
@@ -171,6 +176,10 @@ resource "aws_ecs_service" "service2" {
 
   desired_count = 1
 
+  depends_on = [
+    aws_ecs_cluster_capacity_providers.this,
+    aws_cloudwatch_log_group.standby
+  ]
   capacity_provider_strategy {
     capacity_provider = var.capacity_provider_name
     weight            = 1
@@ -181,4 +190,14 @@ resource "aws_ecs_service" "service2" {
     security_groups  = [var.postgres_security_group_id]
     assign_public_ip = false
   }
+}
+
+resource "aws_cloudwatch_log_group" "primary" {
+  name              = var.primary_log_group_name
+  retention_in_days = 7
+}
+
+resource "aws_cloudwatch_log_group" "standby" {
+  name              = var.standby_log_group_name
+  retention_in_days = 7
 }
